@@ -123,3 +123,11 @@ At the owner's request the 53 places imported from the Notion list are no longer
 - Their old URLs (`/places/<slug>/`, area pages like `/dubai/jlt/`, and the four collection pages) now return the 404 page. Browsers drop saved IDs that are no longer listed (`parseSaved`).
 - Work modes for the three moderate-noise visitor reports (Counter Culture Café, Splendour Fields, Single Fin Cafe) follow the import's rule: moderate noise suggests Casual and Meetings. Focus and Together have no places yet, and Discover says "None yet".
 - Area and collection pages still need 3 and 5 places: only Al Quoz and Umm Suqeim have area pages, and no collection is published. Discover hides an empty guide column. About is counted from the data. Its sources card now shows visitor reports and recommendations, and the Visited term only appears when a place is visited.
+
+## Owner estimates for Wi-Fi speed and noise (7 Dec 2026)
+
+None of the 15 listed places has a speed test, and 12 have no noise report. At the owner's request, each place now carries an `estimate` (src/lib/schema.ts): Wi-Fi 30–60 Mbps for all 15, and Moderate noise for the 12 without a reported level. The owner plans to replace them after visiting each place.
+
+- Estimates are not evidence. Cards, place pages, the Saved comparison and area tables label them "est." or "estimate"; a place page with an estimate says so under its key facts, and About explains the term.
+- They never pass the Fast Wi-Fi or Okay-for-calls filters, never set work modes, never qualify a place for a guide or indexing, and never appear in titles, descriptions, FAQ answers or JSON-LD (tests/discovery.test.ts).
+- A tested speed or reported noise level replaces the estimate: the schema rejects a place with both.

@@ -136,3 +136,20 @@ test('hidden places stay valid for restoring, but are never listed or shipped', 
   const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter(f => /\.(ts|astro)$/.test(f));
   for (const f of files) assert.ok(!readFileSync(`src/${f}`, 'utf8').includes('hidden-places'), f);
 });
+test('estimates are labelled guesses: they never pass filters, set work modes, build guides or reach search text', async () => {
+ const {readFile}=await import('node:fs/promises');
+ const {collectionPages,placeDescription,questions,verdict,placeIsIndexable}=await import('../src/lib/seo');
+ const listed=placeSchema.array().parse(JSON.parse(await readFile(new URL('../src/data/places.json',import.meta.url),'utf8')));
+ const base=listed.find(p=>p.estimate?.wifiMbps&&p.estimate?.noise);
+ assert.ok(base,'a listed place carries both estimates');
+ const bare={...base,estimate:null};
+ for(const f of [{fast:true},{calls:true},{mode:'Focus'},{mode:'Casual'},{mode:'Meetings'},{mode:'Together'}]) assert.equal(filterPlaces([base],f,now).length,filterPlaces([bare],f,now).length,JSON.stringify(f));
+ assert.deepEqual(base.modes,[]);
+ assert.equal(placeDescription(base),placeDescription(bare));assert.deepEqual(questions(base),questions(bare));assert.equal(verdict(base),verdict(bare));assert.equal(placeIsIndexable(base),placeIsIndexable(bare));
+ assert.deepEqual(collectionPages(Array(6).fill(base)).map(c=>c.slug),collectionPages(Array(6).fill(bare)).map(c=>c.slug));
+ // An estimate only fills a gap: a tested speed or reported noise replaces it.
+ assert.equal(placeSchema.safeParse({...base,wifiSpeed:{downMbps:40,upMbps:null,measuredAt:'2026-12-01T00:00:00Z',source:'Visitor report'}}).success,false);
+ assert.equal(placeSchema.safeParse({...base,noise:'quiet'}).success,false);
+ assert.equal(placeSchema.safeParse({...base,estimate:{...base.estimate,wifiMbps:[60,30]}}).success,false);
+ for(const p of listed) if(p.estimate) assert.equal(p.estimate.setAt,'2026-12-07T00:00:00Z');
+});

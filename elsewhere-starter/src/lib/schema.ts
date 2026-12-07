@@ -44,6 +44,13 @@ export const hoursSchema = z.object({
   source: z.string().min(1), checkedAt: z.string().datetime(),
   week: z.object({ mon: day, tue: day, wed: day, thu: day, fri: day, sat: day, sun: day }),
 });
+// The owner's rough estimate of Wi-Fi speed and noise, for places nobody has tested yet (Dec 2026).
+// Never evidence: shown labelled "estimate", and ignored by filters, work modes, guides, search text and structured data.
+// Replaced, not merged, once a real speed test or noise report arrives.
+export const estimateSchema = z.object({
+  wifiMbps: z.tuple([z.number().positive().max(10000), z.number().positive().max(10000)]).nullable(),
+  noise: z.enum(noiseLevels).nullable(), setAt: z.string().datetime(),
+}).refine(e => !e.wifiMbps || e.wifiMbps[0] < e.wifiMbps[1], 'An estimated speed range runs low to high');
 export const placeSchema = z.object({
   id:z.string().min(1), slug:z.string().regex(/^[a-z0-9-]+$/), name:z.string().min(1),
   isSample:z.boolean(),
@@ -64,13 +71,17 @@ export const placeSchema = z.object({
   amenities:z.object({wifi:evidenceSchema,power:evidenceSchema,laptops:evidenceSchema,calls:evidenceSchema,stepFree:evidenceSchema}),
   wifiSpeed:wifiSpeedSchema.nullable(), wifiAccess:wifiAccessSchema, hours:hoursSchema.nullable(),
   parking:parkingSchema, pets:petsSchema,
+  estimate:estimateSchema.nullable().default(null),
 }).superRefine((p,ctx) => {
-  if (p.amenities.wifi.value === 'no' && (p.wifiSpeed || p.wifiAccess.value !== 'unknown')) ctx.addIssue({code:'custom',message:`${p.id}: Wi-Fi details recorded for a place with no Wi-Fi`});
+  if (p.amenities.wifi.value === 'no' && (p.wifiSpeed || p.wifiAccess.value !== 'unknown' || p.estimate?.wifiMbps)) ctx.addIssue({code:'custom',message:`${p.id}: Wi-Fi details recorded for a place with no Wi-Fi`});
+  if (p.estimate?.wifiMbps && p.wifiSpeed) ctx.addIssue({code:'custom',message:`${p.id}: a tested speed replaces the estimate`});
+  if (p.estimate?.noise && p.noise) ctx.addIssue({code:'custom',message:`${p.id}: a reported noise level replaces the estimate`});
 });
 export type Place = z.infer<typeof placeSchema>;
 export type Evidence = z.infer<typeof evidenceSchema>;
 export type Mode = typeof modes[number];
 export type WifiSpeed = z.infer<typeof wifiSpeedSchema>;
+export type Estimate = z.infer<typeof estimateSchema>;
 export type WifiAccess = z.infer<typeof wifiAccessSchema>;
 export type Hours = z.infer<typeof hoursSchema>;
 export type Parking = z.infer<typeof parkingSchema>;

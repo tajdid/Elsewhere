@@ -83,6 +83,14 @@
       "value": "unknown",
       "source": null,
       "checkedAt": null
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": "moderate",
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -202,6 +210,14 @@
       "value": "unknown",
       "source": null,
       "checkedAt": null
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": "moderate",
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -288,6 +304,14 @@
       "value": "unknown",
       "source": null,
       "checkedAt": null
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": "moderate",
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -407,6 +431,14 @@
       "value": "unknown",
       "source": null,
       "checkedAt": null
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": "moderate",
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -526,6 +558,14 @@
       "value": "unknown",
       "source": null,
       "checkedAt": null
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": "moderate",
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -615,6 +655,14 @@
       "value": "unknown",
       "source": null,
       "checkedAt": null
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": null,
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -734,6 +782,14 @@
       "value": "unknown",
       "source": null,
       "checkedAt": null
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": "moderate",
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -853,6 +909,14 @@
       "value": "unknown",
       "source": null,
       "checkedAt": null
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": "moderate",
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -972,6 +1036,14 @@
       "value": "unknown",
       "source": null,
       "checkedAt": null
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": "moderate",
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -1058,6 +1130,14 @@
       "value": "unknown",
       "source": null,
       "checkedAt": null
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": "moderate",
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -1177,6 +1257,14 @@
       "value": "outdoor",
       "source": "Community recommendation",
       "checkedAt": "2026-11-27T00:00:00Z"
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": "moderate",
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -1296,6 +1384,14 @@
       "value": "outdoor",
       "source": "Community recommendation",
       "checkedAt": "2026-11-27T00:00:00Z"
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": "moderate",
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -1418,6 +1514,14 @@
       "value": "outdoor",
       "source": "Visitor report",
       "checkedAt": "2026-11-26T12:37:49Z"
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": null,
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -1540,6 +1644,14 @@
       "value": "outdoor",
       "source": "Visitor report",
       "checkedAt": "2026-11-26T12:35:43Z"
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": null,
+      "setAt": "2026-12-07T00:00:00Z"
     }
   },
   {
@@ -1626,6 +1738,14 @@
       "value": "unknown",
       "source": null,
       "checkedAt": null
+    },
+    "estimate": {
+      "wifiMbps": [
+        30,
+        60
+      ],
+      "noise": "moderate",
+      "setAt": "2026-12-07T00:00:00Z"
     }
   }
 ]

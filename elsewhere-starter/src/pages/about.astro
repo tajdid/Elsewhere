@@ -34,6 +34,7 @@ const glossary = [
   { icon: 'speaker-high', term: 'Noise', text: 'Quiet or Moderate is fine for calls. Loud is best avoided.' },
   { icon: 'lock-simple', term: 'Wi-Fi access', text: 'The password if we have it, or how to get on. If it doesn’t work, ask staff.' },
   ...(visited ? [{ icon: 'check-circle', term: 'Visited', text: 'We’ve worked from there ourselves.' }] : []),
+  ...(places.some(p => p.estimate) ? [{ icon: 'info', term: 'Estimate', text: 'A rough guide to Wi-Fi speed or noise, not a measurement. It’s replaced once someone tests it in person, and never counts towards filters or guides.' }] : []),
   { icon: 'question', term: 'Not added', text: 'We don’t know yet. If you do, tell us.' },
 ];
 const sources = [

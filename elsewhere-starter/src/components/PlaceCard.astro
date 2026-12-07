@@ -6,11 +6,13 @@ import SaveButton from './SaveButton.astro';
 import Icon from './Icon.astro';
 import type { Place } from '../lib/schema';
 import { typeLabel, areaLabel, typeIcon, socketWords, noiseWords } from '../lib/ui';
-import { formatMbps } from '../lib/details';
+import { formatMbps, formatMbpsRange } from '../lib/details';
 interface Props { place: Place; priority?: boolean; headingLevel?: 2 | 3 }
 const { place: p, headingLevel = 3 } = Astro.props;
 const H: 'h2' | 'h3' = headingLevel === 2 ? 'h2' : 'h3';
 const href = `/places/${p.slug}/`;
+const estSpeed = !p.wifiSpeed ? p.estimate?.wifiMbps ?? null : null;
+const estNoise = !p.noise ? p.estimate?.noise ?? null : null;
 const passText = { open: 'No password', password: 'Ask staff for the password', signup: 'Sign-up page', unknown: 'Wi-Fi access not added' } as const;
 ---
 <article class="place-card" data-place={p.id}>
@@ -20,9 +22,9 @@ const passText = { open: 'No password', password: 'Ask staff for the password', 
   <H class="card-title"><a href={href}>{p.name}</a></H>
   <p class="card-kind"><Icon name="map-pin" weight="fill" size={14} /><span class:list={[{ 'fact-muted': !p.neighbourhood }]}>{areaLabel(p)}</span></p>
   <dl class="card-facts">
-   <div class:list={[{ 'is-empty': !p.wifiSpeed }]}><dt>Wi-Fi</dt><dd>{p.wifiSpeed ? formatMbps(p.wifiSpeed.downMbps) : <><span aria-hidden="true">–</span><span class="sr-only">not added</span></>}</dd></div>
+   <div class:list={[{ 'is-empty': !p.wifiSpeed && !estSpeed, 'is-estimate': estSpeed }]}><dt>Wi-Fi{estSpeed && <span class="est-tag"> · est.<span class="sr-only">imate</span></span>}</dt><dd>{p.wifiSpeed ? formatMbps(p.wifiSpeed.downMbps) : estSpeed ? formatMbpsRange(estSpeed) : <><span aria-hidden="true">–</span><span class="sr-only">not added</span></>}</dd></div>
    <div class:list={[{ 'is-empty': !p.sockets }]}><dt>Sockets</dt><dd>{p.sockets ? socketWords[p.sockets] : <><span aria-hidden="true">–</span><span class="sr-only">not added</span></>}</dd></div>
-   <div class:list={[{ 'is-empty': !p.noise }]}><dt>Noise</dt><dd>{p.noise ? noiseWords[p.noise][0] : <><span aria-hidden="true">–</span><span class="sr-only">not added</span></>}</dd></div>
+   <div class:list={[{ 'is-empty': !p.noise && !estNoise, 'is-estimate': estNoise }]}><dt>Noise{estNoise && <span class="est-tag"> · est.<span class="sr-only">imate</span></span>}</dt><dd>{p.noise ? noiseWords[p.noise][0] : estNoise ? noiseWords[estNoise][0] : <><span aria-hidden="true">–</span><span class="sr-only">not added</span></>}</dd></div>
   </dl>
   {p.wifiAccess.password
     ? <p class="card-pass"><Icon name="lock-simple" size={15} /><span class="sr-only">Wi-Fi password: </span><code data-password>{p.wifiAccess.password}</code><button type="button" class="copy-btn copy-btn--icon" data-copy={p.wifiAccess.password} aria-label={`Copy the Wi-Fi password for ${p.name}`} hidden><Icon name="copy" size={15} /><span data-copy-label class="sr-only">Copy</span></button></p>

@@ -3,17 +3,21 @@
 import Icon from './Icon.astro';
 import type { Place } from '../lib/schema';
 import { socketWords, noiseWords } from '../lib/ui';
-import { formatMbps } from '../lib/details';
+import { formatMbps, formatMbpsRange } from '../lib/details';
 interface Props { place: Place; large?: boolean }
 const { place: p, large = false } = Astro.props;
 const speed = p.wifiSpeed;
 const noise = p.noise ? noiseWords[p.noise] : null;
+// Estimates fill a gap only, and say so: no "Calls okay" verdict from a guess.
+const estSpeed = !speed ? p.estimate?.wifiMbps ?? null : null;
+const estNoise = !noise && p.estimate?.noise ? noiseWords[p.estimate.noise][0] : null;
 ---
  <dl class:list={['card-stats', { 'card-stats--large': large }]}>
   <div>
    <dt><Icon name="wifi-high" weight="fill" size={15} />Wi-Fi</dt>
    {speed
      ? <dd><strong>{formatMbps(speed.downMbps).replace(' Mbps', '')}</strong><span>Mbps</span></dd>
+     : estSpeed ? <dd class="stat-estimate"><strong>{formatMbpsRange(estSpeed).replace(' Mbps', '')}</strong><span>Mbps · estimate</span></dd>
      : <dd class="stat-empty">Not added</dd>}
   </div>
   <div>
@@ -24,6 +28,8 @@ const noise = p.noise ? noiseWords[p.noise] : null;
   </div>
   <div>
    <dt><Icon name="speaker-high" weight="fill" size={15} />Noise</dt>
-   {noise ? <dd><strong class="stat-word">{noise[0]}</strong><span>{noise[1]}</span></dd> : <dd class="stat-empty">Not added</dd>}
+   {noise ? <dd><strong class="stat-word">{noise[0]}</strong><span>{noise[1]}</span></dd>
+     : estNoise ? <dd class="stat-estimate"><strong class="stat-word">{estNoise}</strong><span>Estimate</span></dd>
+     : <dd class="stat-empty">Not added</dd>}
   </div>
  </dl>

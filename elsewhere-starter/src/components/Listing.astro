@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 import { places } from '../lib/places';
 import { categories, modes, amenityKeys, amenityLabels } from '../lib/schema';
 import { modeIcons, amenityIcons, areaLabel, typeLabel, noiseWords } from '../lib/ui';
-import { formatMbps } from '../lib/details';
+import { formatMbps, formatMbpsRange } from '../lib/details';
 import { shortDate } from '../lib/dates';
 interface Props { saved?: boolean; }
 const { saved = false } = Astro.props;
@@ -50,8 +50,8 @@ const areas = [...new Set(places.map(p => p.neighbourhood).filter(Boolean))].sor
   <table>
    <thead><tr><th scope="col">Place</th>{amenityKeys.map(k => <th scope="col"><span class="th-icon"><Icon name={amenityIcons[k]} size={16} />{amenityLabels[k]}</span></th>)}<th scope="col"><span class="th-icon"><Icon name="lightning" size={16} />Wi-Fi speed</span></th><th scope="col"><span class="th-icon"><Icon name="speaker-high" size={16} />Noise</span></th></tr></thead>
    <tbody>{places.map(p => <tr data-compare={p.id}><th scope="row"><a href={`/places/${p.slug}/`}>{p.name}</a><span>{areaLabel(p)} · {typeLabel(p)}</span></th>{amenityKeys.map(k => <td><EvidencePill evidence={p.amenities[k]} placeId={p.id} amenity={k} /></td>)}
-    <td>{p.wifiSpeed ? <span class="cell-stack"><strong>{formatMbps(p.wifiSpeed.downMbps)}</strong><span class="fact-meta">{`reported ${shortDate(p.wifiSpeed.measuredAt)}`}</span></span> : <span class="fact-muted">{p.amenities.wifi.value === 'no' ? 'No Wi-Fi' : 'Not added'}</span>}</td>
-    <td>{p.noise ? <span class="cell-stack"><strong>{noiseWords[p.noise][0]}</strong><span class="fact-meta">{noiseWords[p.noise][1]}</span></span> : <span class="fact-muted">Not added</span>}</td></tr>)}</tbody>
+    <td>{p.wifiSpeed ? <span class="cell-stack"><strong>{formatMbps(p.wifiSpeed.downMbps)}</strong><span class="fact-meta">{`reported ${shortDate(p.wifiSpeed.measuredAt)}`}</span></span> : p.estimate?.wifiMbps ? <span class="cell-stack"><strong>{formatMbpsRange(p.estimate.wifiMbps)}</strong><span class="fact-meta">estimate, not tested</span></span> : <span class="fact-muted">{p.amenities.wifi.value === 'no' ? 'No Wi-Fi' : 'Not added'}</span>}</td>
+    <td>{p.noise ? <span class="cell-stack"><strong>{noiseWords[p.noise][0]}</strong><span class="fact-meta">{noiseWords[p.noise][1]}</span></span> : p.estimate?.noise ? <span class="cell-stack"><strong>{noiseWords[p.estimate.noise][0]}</strong><span class="fact-meta">estimate</span></span> : <span class="fact-muted">Not added</span>}</td></tr>)}</tbody>
   </table>
  </div>
 </section>}

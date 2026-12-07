@@ -13,6 +13,8 @@ export function speedTier(mbps: number): string {
 }
 
 export const formatMbps = (n: number) => `${n >= 10 ? Math.round(n) : Math.round(n * 10) / 10} Mbps`;
+// An estimated range, e.g. "30–60 Mbps". Always shown beside the word "estimate".
+export const formatMbpsRange = ([lo, hi]: [number, number]) => `${formatMbps(lo).replace(' Mbps', '')}–${formatMbps(hi)}`;
 
 /** A test older than the evidence window, or dated in the future, no longer describes the network. */
 export const speedIsStale = (s: WifiSpeed, now = Date.now()) => {

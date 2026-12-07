@@ -23,6 +23,8 @@ const unknownLower = andList(unknown.map(l => l === 'Wi-Fi' ? l : l === 'Calls a
 const unknownText = unknownLower.charAt(0).toUpperCase() + unknownLower.slice(1);
 const laptopUnknown = unknownKeys.includes('laptops');
 const speed = p.wifiSpeed;
+// Estimates (the owner's rough guide) fill gaps in the tiles only; the note under them says so.
+const estimated = [!speed && p.estimate?.wifiMbps ? 'the Wi-Fi speed' : '', !p.noise && p.estimate?.noise ? 'the noise level' : ''].filter(Boolean);
 const search = directionsIsSearch(p);
 // With a confirmed Google place ID, a small Google map (Maps Embed API: free, loads lazily) shows the exact spot.
 const mapsKey = (import.meta.env.PUBLIC_GOOGLE_MAPS_BROWSER_KEY as string | undefined) ?? '';
@@ -52,7 +54,9 @@ const wifiNote = (note: string) => speed ? `${formatMbps(speed.downMbps)} when t
 </div>
 <div class="detail-grid">
  <div class="detail-photo">
-  <div class="detail-glance"><PlaceStats place={p} large /></div>
+  <div class="detail-glance"><PlaceStats place={p} large />
+   {estimated.length > 0 && <p class="estimate-note"><Icon name="info" size={16} /><span>{andList(estimated).replace(/^./, c => c.toUpperCase())} {estimated.length > 1 ? 'are estimates' : 'is an estimate'}, not a measurement. {estimated.length > 1 ? 'They’re' : 'It’s'} a rough guide until someone tests it in person.</span></p>}
+  </div>
  </div>
  <aside class="visit" aria-labelledby="visit-title"><h2 id="visit-title">Plan a visit</h2>
   {embed && <iframe class="visit-map" src={embed} title={`Map showing ${p.name}`} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>}

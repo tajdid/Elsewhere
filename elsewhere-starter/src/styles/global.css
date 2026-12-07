@@ -186,6 +186,8 @@ main{padding-bottom:24px}
 .card-facts dd{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-facts dt{font-size:12px;color:var(--muted)}
 .card-facts .is-empty dd{color:var(--muted);font-weight:400}
+.est-tag{color:var(--muted);font-weight:400}
+.card-facts .is-estimate dd{font-weight:500}
 .place-card:has(.card-title a:focus-visible){outline:3px solid var(--accent);outline-offset:4px}
 .photo{position:relative;border-radius:var(--r-photo);overflow:hidden;isolation:isolate;background:var(--surface)}
 .photo img{aspect-ratio:4/3.1;transition:transform 300ms var(--ease)}
@@ -215,6 +217,10 @@ main{padding-bottom:24px}
 .card-stats dd strong.stat-word{font-size:15px;line-height:1.35;letter-spacing:-.01em}
 .card-stats dd span{font-size:12px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-stats .stat-empty{font-size:13px;color:var(--muted);padding-top:4px}
+.card-stats .stat-estimate strong{font-weight:500;white-space:nowrap}
+.card-stats .stat-estimate span{white-space:normal}
+.estimate-note{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;line-height:1.45;color:var(--muted)}
+.estimate-note .icon{flex:none;margin-top:1px}
 .meter{display:flex;gap:3px;padding-block:7px 6px}
 .meter i{flex:1;height:6px;border-radius:3px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--border)} /* taste-skill-ignore */
 .meter i.on{background:var(--accent);box-shadow:none}
@@ -739,12 +745,14 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px}
 }
 @media(max-width:420px){
  #filter-toggle{padding:0 14px}
+ .card-stats--large .stat-estimate strong:not(.stat-word){font-size:24px}
  .searchbar .primary{padding:0 14px}
  .stats>div:last-child dt{max-width:9em}
 }
 @media(max-width:359px){
  .card-stats--large dd strong.stat-word{font-size:15px}
  .card-stats--large>div{padding:10px}
+ .card-stats--large .stat-estimate strong:not(.stat-word){font-size:21px}
  .tabs a .icon{display:none}
  .hero h1{font-size:38px}
  .seg .icon{display:none}
